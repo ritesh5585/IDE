@@ -18,10 +18,10 @@ spec:
                 number: 80
 
   - host: "*.preview.localhost"
-  http:
-    paths:
-      - pathType: Prefix
-        path: "/"
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
         backend:
           service:
             name: router-service

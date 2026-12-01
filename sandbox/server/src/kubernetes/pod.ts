@@ -1,5 +1,7 @@
 import { k8sCoreV1Api } from "./config.js";
 
+const TEMPLATE_IMAGE = process.env.TEMPLATE_IMAGE ?? "template:v1";
+
 export async function createPod(sandboxId: string) {
   const podManifest = {
     metadata: {
@@ -18,7 +20,7 @@ export async function createPod(sandboxId: string) {
       initContainers: [
         {
           name: "init-container",
-          image: "329599656829.dkr.ecr.ap-southeast-1.amazonaws.com/template",
+          image: TEMPLATE_IMAGE,
           imagePullPolicy: "IfNotPresent",
           command: ["sh", "-c", "cp -r /workspace/. /seed/"],
           volumeMounts: [
@@ -31,10 +33,15 @@ export async function createPod(sandboxId: string) {
       ],
       containers: [
         {
-          image: "329599656829.dkr.ecr.ap-southeast-1.amazonaws.com/template",
+          image: TEMPLATE_IMAGE,
           imagePullPolicy: "IfNotPresent",
           name: "sandbox-container",
           ports: [{ containerPort: 5173, name: "http" }],
+          readinessProbe: {
+            httpGet: { path: "/", port: 5173 },
+            initialDelaySeconds: 3,
+            periodSeconds: 2,
+          },
           resources: {
             limits: { cpu: "500m", memory: "1Gi" },
             requests: { cpu: "250m", memory: "500Mi" },
@@ -62,6 +69,7 @@ export async function createPod(sandboxId: string) {
         //     },
         //   ],
         // },
+        /*
         {
           image: "329599656829.dkr.ecr.ap-southeast-1.amazonaws.com/sync-agent",
           imagePullPolicy: "IfNotPresent",
@@ -111,6 +119,7 @@ export async function createPod(sandboxId: string) {
             },
           ],
         },
+        */
       ],
     },
   };

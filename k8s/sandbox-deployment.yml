@@ -14,7 +14,7 @@ spec:
       labels:
         app: sandbox
     spec:
-      serviceAccountName: sandbox-service-account
+      serviceAccountName: resource-manager
       containers:
       - image: sandbox:v2
         imagePullPolicy: IfNotPresent
