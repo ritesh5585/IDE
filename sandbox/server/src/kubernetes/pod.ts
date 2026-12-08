@@ -53,22 +53,22 @@ export async function createPod(sandboxId: string) {
             },
           ],
         },
-        // {
-        //   image: "329599656829.dkr.ecr.ap-southeast-1.amazonaws.com/agent",
-        //   imagePullPolicy: "IfNotPresent",
-        //   name: "agent-container",
-        //   ports: [{ containerPort: 3000, name: "http" }],
-        //   resources: {
-        //     limits: { cpu: "500m", memory: "1Gi" },
-        //     requests: { cpu: "250m", memory: "500Mi" },
-        //   },
-        //   volumeMounts: [
-        //     {
-        //       name: "workspace-volume",
-        //       mountPath: "/workspace",
-        //     },
-        //   ],
-        // },
+        {
+          image: "329599656829.dkr.ecr.ap-southeast-1.amazonaws.com/agent",
+          imagePullPolicy: "IfNotPresent",
+          name: "agent-container",
+          ports: [{ containerPort: 3000, name: "http" }],
+          resources: {
+            limits: { cpu: "500m", memory: "1Gi" },
+            requests: { cpu: "250m", memory: "500Mi" },
+          },
+          volumeMounts: [
+            {
+              name: "workspace-volume",
+              mountPath: "/workspace",
+            },
+          ],
+        },
         /*
         {
           image: "329599656829.dkr.ecr.ap-southeast-1.amazonaws.com/sync-agent",
