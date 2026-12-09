@@ -1,6 +1,7 @@
 import { k8sCoreV1Api } from "./config.js";
 
 const TEMPLATE_IMAGE = process.env.TEMPLATE_IMAGE ?? "template:v1";
+const AGENT_IMAGE = process.env.AGENT_IMAGE ?? "agent:latest";
 
 export async function createPod(sandboxId: string) {
   const podManifest = {
@@ -54,7 +55,7 @@ export async function createPod(sandboxId: string) {
           ],
         },
         {
-          image: "329599656829.dkr.ecr.ap-southeast-1.amazonaws.com/agent",
+          image: AGENT_IMAGE,
           imagePullPolicy: "IfNotPresent",
           name: "agent-container",
           ports: [{ containerPort: 3000, name: "http" }],
